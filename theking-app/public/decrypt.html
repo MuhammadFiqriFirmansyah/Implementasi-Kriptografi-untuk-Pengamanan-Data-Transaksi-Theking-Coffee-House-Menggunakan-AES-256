@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>AES Decrypt Tool - TheKing</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="dark">
+
+    <body class="dark">
+<div class="layout">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <h2>☕ TheKing Admin</h2>
+    <nav>
+      <a href="dashboard.html">Dashboard</a>
+      <a href="dashboard.html">Transaksi</a>
+      <a class="active" href="decrypt.html">AES Decrypt Tool</a>
+      <a href="/logout">Logout</a>
+    </nav>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="main">
+    <h1>🔐 AES Decryption Tool</h1>
+    <p>Masukkan ciphertext AES untuk dikembalikan ke plaintext</p>
+
+    <div class="card">
+      <label>Ciphertext (AES)</label>
+      <textarea id="cipher" placeholder="U2FsdGVkX1..."></textarea>
+
+      <button onclick="decryptAES()">Decrypt</button>
+
+      <label>Plaintext</label>
+      <textarea id="plain" readonly></textarea>
+    </div>
+  </main>
+
+</div>
+
+<script src="decrypt.js"></script>
+</body>
+
+
+<div class="layout">
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <h2>☕ TheKing Admin</h2>
+    <a href="dashboard.html">Dashboard</a>
+    <a href="dashboard.html">Transaksi</a>
+    <a class="active" href="decrypt.html">AES Decrypt Tool</a>
+    <a href="/logout">Logout</a>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main">
+    <h1>🔐 AES Decryption Tool</h1>
+    <p>Masukkan ciphertext AES untuk dikembalikan ke plaintext</p>
+
+    <div class="card">
+      <label>Ciphertext (AES)</label>
+      <textarea id="cipher" placeholder="U2FsdGVkX1..."></textarea>
+
+      <button onclick="decryptAES()">Decrypt</button>
+
+      <label>Plaintext</label>
+      <textarea id="plain" readonly></textarea>
+    </div>
+  </main>
+</div>
+
+<script src="decrypt.js"></script>
+</body>
+</html>

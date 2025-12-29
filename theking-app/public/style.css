@@ -1,0 +1,174 @@
+body {
+  margin: 0;
+  font-family: Arial;
+  background: #1c1b18;
+  color: #e6e3d3;
+}
+
+.container {
+  width: 400px;
+  margin: 120px auto;
+  padding: 20px;
+  background: #2b2a27;
+  border-radius: 10px;
+  box-shadow: 0 0 10px #000;
+}
+
+input, button {
+  width: 100%;
+  padding: 10px;
+  margin-top: 10px;
+  background: #3a3835;
+  border: 1px solid #5a4f3d;
+  color: white;
+  border-radius: 6px;
+}
+
+button {
+  cursor: pointer;
+  background: #a87c4f;
+  font-weight: bold;
+}
+
+button:hover {
+  background: #c49764;
+}
+
+.navbar {
+  background: #2b2a27;
+  padding: 15px;
+  display: flex;
+  justify-content: space-between;
+  color: #e6e3d3;
+}
+
+.card {
+  background: #2b2a27;
+  padding: 15px;
+  margin: 15px;
+  border-radius: 10px;
+}
+
+.transaction-box {
+    background: #1f1f1f;
+    padding: 15px;
+    border-radius: 10px;
+    margin-bottom: 15px;
+    color: #fff;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.4);
+    transition: transform 0.2s;
+}
+
+.transaction-box:hover {
+    transform: scale(1.02);
+}
+
+.time {
+    font-size: 12px;
+    opacity: 0.6;
+}
+
+.trx-card {
+  background: #1c1c1c;
+  color: #eee;
+  padding: 18px;
+  border-radius: 14px;
+  margin-bottom: 18px;
+  box-shadow: 0 4px 10px rgba(0,0,0,.4);
+}
+
+.trx-card .cipher {
+  color: #ffb74d;
+  font-family: "Courier New";
+  word-break: break-all;
+}
+
+.trx-card .plain {
+  color: #80e27e;
+  font-family: "Courier New";
+  font-weight: bold;
+}
+
+
+table {
+  width: 100%;
+  color: #e6e3d3;
+}
+
+th {
+  background: #3a3835;
+
+}
+
+textarea {
+  width: 100%;
+  min-height: 120px;
+  background: #2f2a25;
+  color: #f5e6d3;
+  border: 1px solid #5a4633;
+  border-radius: 8px;
+  padding: 10px;
+}
+
+.sidebar a.active {
+  background: #c38b55;
+  color: #000;
+}
+
+button {
+  width: 100%;
+  padding: 12px;
+  background: linear-gradient(135deg,#c38b55,#9b6b3e);
+  border: none;
+  border-radius: 10px;
+  font-weight: bold;
+  cursor: pointer;
+  margin: 10px 0;
+}
+
+.layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+.sidebar {
+  width: 240px;
+  background: #1c1916;
+  padding: 20px;
+}
+
+.sidebar h2 {
+  color: #d9b382;
+  margin-bottom: 20px;
+}
+
+.sidebar a {
+  display: block;
+  padding: 12px;
+  margin-bottom: 10px;
+  color: #eee;
+  text-decoration: none;
+  border-radius: 8px;
+}
+
+.sidebar a:hover {
+  background: #3b2f23;
+}
+
+.sidebar a.active {
+  background: #c38b55;
+  color: #000;
+}
+
+.main {
+  flex: 1;
+  padding: 30px;
+  background: radial-gradient(circle at top, #2a2622, #0f0e0d);
+}
+
+.card {
+  background: #2f2a25;
+  padding: 20px;
+  border-radius: 12px;
+  margin-top: 20px;
+}

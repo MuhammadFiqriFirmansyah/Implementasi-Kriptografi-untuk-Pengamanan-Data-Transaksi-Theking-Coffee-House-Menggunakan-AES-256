@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Login Admin • TheKing Coffee</title>
+<style>
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: #0f0f0f;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+    }
+
+    .box {
+        background: #1b1b1b;
+        padding: 35px;
+        width: 380px;
+        border-radius: 15px;
+        box-shadow: 0 0 20px rgba(255,255,255,0.05);
+        animation: fadeIn .8s ease;
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(20px);}
+        to   { opacity: 1; transform: translateY(0);}
+    }
+
+    h2 {
+        color: #fff;
+        text-align: center;
+        margin-bottom: 25px;
+    }
+
+    input {
+        width: 100%;
+        padding: 14px;
+        margin: 10px 0;
+        border: none;
+        border-radius: 8px;
+        background: #2a2a2a;
+        color: #fff;
+        font-size: 15px;
+    }
+
+    button {
+        width: 100%;
+        padding: 14px;
+        font-size: 16px;
+        background: #b37a4c;
+        color: #fff;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: 0.25s;
+    }
+
+    button:hover {
+        background: #d39764;
+        transform: scale(1.03);
+    }
+
+    #msg {
+        margin-top: 15px;
+        color: #ff6b6b;
+        text-align: center;
+        height: 20px;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="box">
+    <h2>Login Admin</h2>
+
+    <input type="text" id="username" placeholder="Username">
+    <input type="password" id="password" placeholder="Password">
+
+    <button onclick="login()">Login</button>
+
+    <div id="msg"></div>
+</div>
+
+<script>
+async function login() {
+
+    const username = document.getElementById("username").value;
+    const password = document.getElementById("password").value;
+
+    const res = await fetch("/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ username, password })
+    });
+
+    const data = await res.json();
+    const msg = document.getElementById("msg");
+
+    if (!data.success) {
+        msg.textContent = data.msg;
+    } else {
+        msg.style.color = "#4cff8f";
+        msg.textContent = "Login berhasil...";
+        setTimeout(() => window.location.href = "/dashboard.html", 500);
+    }
+}
+</script>
+
+</body>
+</html>

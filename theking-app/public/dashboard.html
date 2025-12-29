@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+
+  <title>TheKing Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    /* ======= GLOBAL DARK COFFEE THEME ======= */
+    body {
+      margin: 0;
+      font-family: Poppins, sans-serif;
+      background: #1d1b19;
+      color: #ffe9c4;
+      display: flex;
+    }
+
+    /* ======= SIDEBAR ======= */
+    .sidebar {
+      width: 230px;
+      height: 100vh;
+      background: #2a2522;
+      border-right: 2px solid #3c312c;
+      padding: 25px;
+      position: fixed;
+      left: 0;
+      top: 0;
+      box-shadow: 4px 0 20px rgba(0,0,0,0.3);
+      animation: slideIn 0.5s ease;
+    }
+
+    @keyframes slideIn {
+      from { transform: translateX(-100px); opacity: 0; }
+      to   { transform: translateX(0); opacity: 1; }
+    }
+
+    .sidebar h2 {
+      color: #f5d7a1;
+      margin-bottom: 40px;
+      text-align: center;
+    }
+
+    .sidebar a {
+      display: block;
+      color: #ffe9c4;
+      padding: 12px;
+      margin-bottom: 10px;
+      border-radius: 10px;
+      background: #3b322d;
+      text-decoration: none;
+      transition: 0.3s ease;
+      text-align: center;
+    }
+
+    .sidebar a:hover {
+      background: #5c4537;
+      transform: scale(1.05);
+    }
+
+    /* ======= CONTENT AREA ======= */
+    .content {
+      margin-left: 270px;
+      padding: 25px;
+      width: 100%;
+    }
+
+    .title {
+      font-size: 28px;
+      margin-bottom: 20px;
+      font-weight: 600;
+    }
+
+    /* ======= CARD ======= */
+    .card {
+      background: #2d2925;
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 25px;
+      box-shadow: 0 0 20px #00000040;
+      animation: fadeIn 0.5s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    input {
+      width: 100%;
+      padding: 10px;
+      border-radius: 8px;
+      border: none;
+      margin-bottom: 10px;
+      outline: none;
+      background: #443d38;
+      color: #ffe9c4;
+    }
+
+    button {
+      padding: 10px 20px;
+      background: #c08a53;
+      border: none;
+      color: #1d1b19;
+      font-weight: 600;
+      border-radius: 8px;
+      cursor: pointer;
+      width: 100%;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #eab676;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 15px;
+    }
+
+    th, td {
+      border: 1px solid #4b423b;
+      padding: 10px;
+    }
+
+    th {
+      background: #3c312c;
+    }
+
+    .flex {
+      display: flex;
+      gap: 20px;
+    }
+
+    .half {
+      flex: 1;
+    }
+  </style>
+
+</head>
+<body>
+
+  <!-- ========== SIDEBAR ========== -->
+<aside class="sidebar">
+  <h2>☕ TheKing Admin</h2>
+  <a href="dashboard.html">Dashboard</a>
+  <a href="dashboard.html">Transaksi</a>
+  <a href="decrypt.html">AES Decrypt Tool</a> <!-- WAJIB -->
+  <a href="/logout">Logout</a>
+</aside>
+
+
+  <!-- ========== CONTENT ========== -->
+  <div class="content">
+    
+    <h1 class="title">Dashboard Transaksi</h1>
+
+    <!-- INPUT CARD -->
+    <div class="card">
+      <h3>Tambah Transaksi</h3>
+      <input id="customer" placeholder="Nama Customer">
+      <input id="menu" placeholder="Menu">
+      <input id="price" type="number" placeholder="Harga">
+      <button onclick="addTrans()">Tambah</button>
+    </div>
+
+      <!-- DATA ENKRIPSI -->
+      <div class="card half">
+        <h3>Data Transaksi (Terenkripsi)</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Customer (AES)</th>
+              <th>Menu (AES)</th>
+              <th>Harga (AES)</th>
+            </tr>
+          </thead>
+          <tbody id="tblEnc"></tbody>
+        </table>
+      </div>
+
+      <!-- DATA DEKRIPSI -->
+      <div class="card half">
+        <h3>Data Transaksi (Terdekripsi)</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Customer</th>
+              <th>Menu</th>
+              <th>Harga</th>
+              <th>Waktu</th>
+            </tr>
+          </thead>
+          <tbody id="tblDec"></tbody>
+        </table>
+      </div>
+
+    </div>
+
+  </div>
+
+  <script>
+    async function loadData() {
+      const res = await fetch("/transaction/list");
+      const data = await res.json();
+
+      if (!data.success) return location.href="/";
+
+      let decHTML = "";
+      let encHTML = "";
+
+      const labels = [];
+      const values = [];
+
+      data.decrypted.forEach((t, i) => {
+
+        // ---- Tabel Dekripsi ----
+        decHTML += `
+          <tr>
+            <td>${t.customer}</td>
+            <td>${t.menu}</td>
+            <td>${t.price}</td>
+            <td>${new Date(t.time).toLocaleString()}</td>
+          </tr>
+        `;
+
+        // ---- Tabel Enkripsi ----
+        const enc = data.encrypted[i];
+        encHTML += `
+          <tr>
+            <td>${enc.customer}</td>
+            <td>${enc.menu}</td>
+            <td>${enc.price}</td>
+          </tr>
+        `;
+
+        // ---- Grafik ----
+        labels.push(new Date(t.time).toLocaleDateString());
+        values.push(t.price);
+      });
+
+      document.getElementById("tblDec").innerHTML = decHTML;
+      document.getElementById("tblEnc").innerHTML = encHTML;
+
+      // ---- CHART ----
+      new Chart(document.getElementById("chart"), {
+        type: "line",
+        data: {
+          labels,
+          datasets: [{
+            label: "Pendapatan",
+            data: values,
+            borderColor: "#eab676",
+            borderWidth: 3,
+            fill: false,
+            tension: 0.3
+          }]
+        },
+        options: {
+          scales: {
+            y: { beginAtZero: true }
+          }
+        }
+      });
+    }
+
+    async function addTrans() {
+      const res = await fetch("/transaction/add", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          customer: customer.value,
+          menu: menu.value,
+          price: price.value
+        })
+      });
+
+      loadData();
+    }
+
+    loadData();
+  </script>
+
+</body>
+</html>
